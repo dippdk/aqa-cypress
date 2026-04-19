@@ -1,6 +1,6 @@
 describe('My first Cypress test', () => {
-  it('opens example page and checks input', () => {
-    cy.visit('https://example.cypress.io')
+  it('opens example page and type email input', () => {
+    cy.visit('/')
 
     cy.contains('type').click()
 
