@@ -42,9 +42,10 @@ describe("Test visibility of the buttons in header and footer blocks", () => {
   });
 
   it("Website link should have correct link", () => {
-    cy.get('a[href="https://ithillel.ua/"]')
-      .should('be.visible')
-      .and('have.attr', 'target', '_blank');
+  cy.get('a[href="https://ithillel.ua"]')
+    .should('be.visible')
+    .and('have.attr', 'href', 'https://ithillel.ua')
+    .and('have.attr', 'target', '_blank');
   });
   
   it("Email link should have correct mailto", () => {
