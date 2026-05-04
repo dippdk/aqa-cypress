@@ -4,7 +4,7 @@ describe('Registration form validation', () => {
   const uniqueEmail = `diana${Date.now()}@test.com`;
 
   beforeEach(() => {
-    cy.visit('https://guest:welcome2qauto@qauto.forstudy.space/');
+    cy.visit('/');
     cy.contains('button', 'Sign up').click();
   });
 
@@ -72,7 +72,7 @@ describe('Auth flow (registration + login)', () => {
   const password = 'Password1';
 
   before(() => {
-    cy.visit('https://guest:welcome2qauto@qauto.forstudy.space/');
+    cy.visit('/');
     cy.contains('button', 'Sign up').click();
 
     cy.get('#signupName').type('Diana');
@@ -85,16 +85,16 @@ describe('Auth flow (registration + login)', () => {
       .should('not.be.disabled')
       .click();
 
-    cy.contains('Garage').should('be.visible');
+    cy.url().should('include', '/panel/garage');
 
     // логаут перед тестом логіну
     cy.contains('Log out').click();
   });
 
   it('Should login after registration', () => {
-    cy.visit('https://guest:welcome2qauto@qauto.forstudy.space/');
+    cy.visit('/');
     cy.login(email, password);
 
-    cy.contains('Garage').should('be.visible');
+    cy.url().should('include', '/panel/garage');
   });
 });
