@@ -1,0 +1,239 @@
+{
+  "stats": {
+    "suites": 2,
+    "tests": 7,
+    "passes": 7,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-05-06T20:51:47.355Z",
+    "end": "2026-05-06T20:51:57.341Z",
+    "duration": 9986,
+    "testsRegistered": 7,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "7b5fcc92-24fd-48ed-8835-20f3bf49b8da",
+      "title": "",
+      "fullFile": "cypress/e2e/registration.cy.js",
+      "file": "cypress/e2e/registration.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "fd1eb361-4ed8-4e99-8c69-01e510a31009",
+          "title": "Registration form validation",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Should display registration modal",
+              "fullTitle": "Registration form validation Should display registration modal",
+              "timedOut": null,
+              "duration": 844,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.get('app-signup-modal').should('be.visible');\ncy.contains('h4', 'Registration').should('be.visible');",
+              "err": {},
+              "uuid": "8c5ed3b0-97d0-4f03-949a-e3c2995ded40",
+              "parentUUID": "fd1eb361-4ed8-4e99-8c69-01e510a31009",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Should show required errors for empty fields",
+              "fullTitle": "Registration form validation Should show required errors for empty fields",
+              "timedOut": null,
+              "duration": 416,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.get('#signupName').focus().blur();\ncy.contains('Name required').should('be.visible');\ncy.get('#signupLastName').focus().blur();\ncy.contains('Last name required').should('be.visible');\ncy.get('#signupEmail').focus().blur();\ncy.contains('Email required').should('be.visible');\ncy.get('#signupPassword').focus().blur();\ncy.contains('Password required').should('be.visible');\ncy.get('#signupRepeatPassword').focus().blur();\ncy.contains('Re-enter password required').should('be.visible');",
+              "err": {},
+              "uuid": "57690cad-0f1b-485e-ab20-74058073e139",
+              "parentUUID": "fd1eb361-4ed8-4e99-8c69-01e510a31009",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Should show validation errors for invalid data",
+              "fullTitle": "Registration form validation Should show validation errors for invalid data",
+              "timedOut": null,
+              "duration": 1126,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.get('#signupName').type('1').blur();\ncy.contains('Name is invalid').should('be.visible');\ncy.get('#signupLastName').type('1').blur();\ncy.contains('Last name is invalid').should('be.visible');\ncy.get('#signupEmail').type('wrongemail').blur();\ncy.contains('Email is incorrect').should('be.visible');\ncy.get('#signupPassword').type('qwerty').blur();\ncy.contains('Password has to be from 8 to 15 characters long').should('be.visible');",
+              "err": {},
+              "uuid": "19fde28a-e57f-482e-b328-50bf32f89f91",
+              "parentUUID": "fd1eb361-4ed8-4e99-8c69-01e510a31009",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Should show error when passwords do not match",
+              "fullTitle": "Registration form validation Should show error when passwords do not match",
+              "timedOut": null,
+              "duration": 807,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.get('#signupPassword').type('Password1');\ncy.get('#signupRepeatPassword').type('Password2').blur();\ncy.contains('Passwords do not match').should('be.visible');",
+              "err": {},
+              "uuid": "cdf88540-e0ba-4d70-a492-3099b94134fe",
+              "parentUUID": "fd1eb361-4ed8-4e99-8c69-01e510a31009",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Register button should be disabled when form is invalid",
+              "fullTitle": "Registration form validation Register button should be disabled when form is invalid",
+              "timedOut": null,
+              "duration": 335,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.contains('button', 'Register').should('be.disabled');",
+              "err": {},
+              "uuid": "f02f2e6b-45b2-43f1-bdb3-59e7ebc8b634",
+              "parentUUID": "fd1eb361-4ed8-4e99-8c69-01e510a31009",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Register button should be enabled when form data is valid",
+              "fullTitle": "Registration form validation Register button should be enabled when form data is valid",
+              "timedOut": null,
+              "duration": 1638,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.get('#signupName').type('Diana');\ncy.get('#signupLastName').type('Test');\ncy.get('#signupEmail').type(uniqueEmail);\ncy.get('#signupPassword').type('Password1', {\n  sensitive: true\n});\ncy.get('#signupRepeatPassword').type('Password1', {\n  sensitive: true\n});\ncy.contains('button', 'Register').should('not.be.disabled');",
+              "err": {},
+              "uuid": "0cbe0992-f74a-4939-9c2b-cc9960589c70",
+              "parentUUID": "fd1eb361-4ed8-4e99-8c69-01e510a31009",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "8c5ed3b0-97d0-4f03-949a-e3c2995ded40",
+            "57690cad-0f1b-485e-ab20-74058073e139",
+            "19fde28a-e57f-482e-b328-50bf32f89f91",
+            "cdf88540-e0ba-4d70-a492-3099b94134fe",
+            "f02f2e6b-45b2-43f1-bdb3-59e7ebc8b634",
+            "0cbe0992-f74a-4939-9c2b-cc9960589c70"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 5166,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        },
+        {
+          "uuid": "fdf4f095-221b-4a9c-b8ce-14ea2ad4d25e",
+          "title": "Auth flow (registration + login)",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Should login after registration",
+              "fullTitle": "Auth flow (registration + login) Should login after registration",
+              "timedOut": null,
+              "duration": 4642,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.visit('/');\ncy.login(email, password);\ncy.url().should('include', '/panel/garage');",
+              "err": {},
+              "uuid": "5e962cfb-2319-413f-9727-91df845cc5fa",
+              "parentUUID": "fdf4f095-221b-4a9c-b8ce-14ea2ad4d25e",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "5e962cfb-2319-413f-9727-91df845cc5fa"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 4642,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.4"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports",
+        "overwrite": false,
+        "html": true,
+        "json": true
+      },
+      "version": "6.3.2"
+    }
+  }
+}
