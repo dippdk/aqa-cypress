@@ -1,0 +1,10 @@
+{
+  "qauto": {
+    "email": "diana.p@email.com",
+    "password": "DianaTest1"
+  },
+  "qauto2": {
+    "email": "diana.p2@email.com",
+    "password": "DianaTest1"
+  }
+}
