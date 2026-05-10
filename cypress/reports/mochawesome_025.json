@@ -1,0 +1,129 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 2,
+    "passes": 1,
+    "pending": 0,
+    "failures": 1,
+    "start": "2026-05-10T18:48:42.174Z",
+    "end": "2026-05-10T18:48:48.397Z",
+    "duration": 6223,
+    "testsRegistered": 2,
+    "passPercent": 50,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "b280c06d-a5e1-44f7-8728-61a12581f4b4",
+      "title": "",
+      "fullFile": "cypress/e2e/apiCarsExpenses.cy.js",
+      "file": "cypress/e2e/apiCarsExpenses.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "74e2d65f-105b-4dea-ad89-386291f2199d",
+          "title": "API + UI fuel expenses flow",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "should create car via UI and validate it via API",
+              "fullTitle": "API + UI fuel expenses flow should create car via UI and validate it via API",
+              "timedOut": null,
+              "duration": 4567,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.intercept('POST', '/api/cars').as('createCar');\ncy.contains('button', 'Add car').click();\ncy.get('#addCarBrand').select('Fiat');\ncy.get('#addCarModel').select('Panda');\ncy.get('#addCarMileage').clear().type(`${createdCarMileage}`);\ncy.get('app-add-car-modal').contains('button', 'Add').should('not.be.disabled').click();\ncy.wait('@createCar').then(interception => {\n  expect(interception.response.statusCode).to.eq(201);\n  const createdCarId = interception.response.body.data.id;\n  cy.wrap(createdCarId).as('carId');\n  cy.request({\n    method: 'GET',\n    url: '/api/cars'\n  }).then(response => {\n    expect(response.status).to.eq(200);\n    const createdCar = response.body.data.find(car => car.id === createdCarId);\n    expect(createdCar.brand).to.eq('Fiat');\n    expect(createdCar.model).to.eq('Panda');\n    expect(createdCar.initialMileage).to.eq(createdCarMileage);\n  });\n});",
+              "err": {},
+              "uuid": "8153e8c4-2047-48c0-b9e5-72691076ad68",
+              "parentUUID": "74e2d65f-105b-4dea-ad89-386291f2199d",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "should create fuel expense via API and validate it in UI",
+              "fullTitle": "API + UI fuel expenses flow should create fuel expense via API and validate it in UI",
+              "timedOut": null,
+              "duration": 1629,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "cy.get('@carId').then(carId => {\n  cy.request({\n    method: 'POST',\n    url: '/api/expenses',\n    body: {\n      carId,\n      liters: 10,\n      totalCost: 50,\n      reportedAt: '2026-05-10',\n      mileage: 3500\n    }\n  }).then(response => {\n    expect(response.status).to.eq(201);\n    expect(response.body.data.liters).to.eq(10);\n    expect(response.body.data.totalCost).to.eq(50);\n    expect(response.body.data.mileage).to.eq(3500);\n  });\n  cy.visit('/panel/expenses');\n  cy.contains('Fiat Panda').click();\n  cy.contains('3500').should('be.visible');\n  cy.contains('10L').should('be.visible');\n  cy.contains('50 USD').should('be.visible');\n});",
+              "err": {
+                "message": "CypressError: `cy.get()` could not find a registered alias for: `@carId`.\nYou have not aliased anything yet.",
+                "estack": "CypressError: `cy.get()` could not find a registered alias for: `@carId`.\nYou have not aliased anything yet.\n    at $Cy.aliasNotFoundFor (https://guest:welcome2qauto@qauto.forstudy.space/__cypress/runner/cypress_runner.js:135895:66)\n    at $Cy.getAlias (https://guest:welcome2qauto@qauto.forstudy.space/__cypress/runner/cypress_runner.js:135839:12)\n    at <unknown> (https://guest:welcome2qauto@qauto.forstudy.space/__cypress/runner/cypress_runner.js:135392:21)\n    at Object.subjectFn (https://guest:welcome2qauto@qauto.forstudy.space/__cypress/runner/cypress_runner.js:152168:16)\n    at $Cy.verifyUpcomingAssertions (https://guest:welcome2qauto@qauto.forstudy.space/__cypress/runner/cypress_runner.js:151466:31)\n    at onRetry (https://guest:welcome2qauto@qauto.forstudy.space/__cypress/runner/cypress_runner.js:152159:15)\n    at retryQuery (https://guest:welcome2qauto@qauto.forstudy.space/__cypress/runner/cypress_runner.js:152172:10)\n    at <unknown> (https://guest:welcome2qauto@qauto.forstudy.space/__cypress/runner/cypress_runner.js:152325:17)\n    at tryCatcher (https://guest:welcome2qauto@qauto.forstudy.space/__cypress/runner/cypress_runner.js:1777:23)\n    at Promise._settlePromiseFromHandler (https://guest:welcome2qauto@qauto.forstudy.space/__cypress/runner/cypress_runner.js:1489:31)\n    at Promise._settlePromise (https://guest:welcome2qauto@qauto.forstudy.space/__cypress/runner/cypress_runner.js:1546:18)\n    at Promise._settlePromiseCtx (https://guest:welcome2qauto@qauto.forstudy.space/__cypress/runner/cypress_runner.js:1583:10)\n    at _drainQueueStep (https://guest:welcome2qauto@qauto.forstudy.space/__cypress/runner/cypress_runner.js:2381:12)\n    at _drainQueue (https://guest:welcome2qauto@qauto.forstudy.space/__cypress/runner/cypress_runner.js:2370:9)\n    at Async._drainQueues (https://guest:welcome2qauto@qauto.forstudy.space/__cypress/runner/cypress_runner.js:2386:5)\n    at Async.drainQueues (https://guest:welcome2qauto@qauto.forstudy.space/__cypress/runner/cypress_runner.js:2256:14)\nFrom Your Spec Code:\n    at Context.eval (webpack://aqa-cypress/./cypress/e2e/apiCarsExpenses.cy.js:55:7)",
+                "diff": null
+              },
+              "uuid": "959a91ae-b5b3-499d-8af1-38837d1ea772",
+              "parentUUID": "74e2d65f-105b-4dea-ad89-386291f2199d",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "8153e8c4-2047-48c0-b9e5-72691076ad68"
+          ],
+          "failures": [
+            "959a91ae-b5b3-499d-8af1-38837d1ea772"
+          ],
+          "pending": [],
+          "skipped": [],
+          "duration": 6196,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.4"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports",
+        "overwrite": false,
+        "html": true,
+        "json": true
+      },
+      "version": "6.3.2"
+    }
+  }
+}

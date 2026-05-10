@@ -1,0 +1,105 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 1,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-05-06T20:23:36.176Z",
+    "end": "2026-05-06T20:23:39.957Z",
+    "duration": 3781,
+    "testsRegistered": 1,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "d5ce19bf-10c0-4d11-ac25-29250ece09c6",
+      "title": "",
+      "fullFile": "cypress/e2e/fuelExpenses.cy.js",
+      "file": "cypress/e2e/fuelExpenses.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "37f717f6-4859-47a7-907d-083bd9635251",
+          "title": "Fuel expenses tests",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "should add fuel expense for created car",
+              "fullTitle": "Fuel expenses tests should add fuel expense for created car",
+              "timedOut": null,
+              "duration": 3750,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.contains('button', 'Add car').click();\ncy.get('#addCarBrand').select('Audi');\ncy.get('#addCarModel').select('Q7');\ncy.get('#addCarMileage').type('10');\ncy.get('app-add-car-modal').contains('button', 'Add').should('not.be.disabled').click();\ncy.contains('Audi Q7').should('be.visible');\ncy.contains('button', 'Add fuel expense').click();\ncy.get('#addExpenseMileage').type('20');\ncy.get('#addExpenseLiters').type('10');\ncy.get('#addExpenseTotalCost').type('50');\ncy.get('app-add-expense-modal').contains('button', 'Add').should('not.be.disabled').click();\ncy.url().should('include', '/panel/expenses');",
+              "err": {},
+              "uuid": "677052c9-3aeb-49fb-baa1-fc2fde541caf",
+              "parentUUID": "37f717f6-4859-47a7-907d-083bd9635251",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "677052c9-3aeb-49fb-baa1-fc2fde541caf"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 3750,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.4"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports",
+        "overwrite": false,
+        "html": true,
+        "json": true
+      },
+      "version": "6.3.2"
+    }
+  }
+}

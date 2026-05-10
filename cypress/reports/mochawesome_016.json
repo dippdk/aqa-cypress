@@ -1,0 +1,109 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 0,
+    "pending": 0,
+    "failures": 1,
+    "start": "2026-05-06T20:51:28.581Z",
+    "end": "2026-05-06T20:51:38.630Z",
+    "duration": 10049,
+    "testsRegistered": 1,
+    "passPercent": 0,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "da1512a4-1aed-4fb4-b4a1-383c11b9fb57",
+      "title": "",
+      "fullFile": "cypress/e2e/fuelExpenses.cy.js",
+      "file": "cypress/e2e/fuelExpenses.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "d09cfdea-0b66-426c-9ed2-ece79c86d4fe",
+          "title": "Fuel expenses tests",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "should add fuel expense for created car",
+              "fullTitle": "Fuel expenses tests should add fuel expense for created car",
+              "timedOut": null,
+              "duration": 10032,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "cy.contains('button', 'Add car').click();\ncy.get('#addCarBrand').select('Audi');\ncy.get('#addCarModel').select('TT');\ncy.get('#addCarMileage').clear().type('1');\ncy.get('app-add-car-modal').contains('button', 'Add').should('not.be.disabled').click();\ncy.contains('button', 'Add fuel expense', {\n  timeout: 10000\n}).should('be.visible').click();\ncy.get('#addExpenseMileage').clear().type('20');\ncy.get('#addExpenseLiters').clear().type('10');\ncy.get('#addExpenseTotalCost').clear().type('50');\ncy.get('app-add-expense-modal').contains('button', 'Add').should('not.be.disabled').click();\ncy.url().should('include', '/panel/expenses');",
+              "err": {
+                "message": "AssertionError: Timed out retrying after 6000ms: expected 'https://qauto2.forstudy.space/panel/garage' to include '/panel/expenses'",
+                "estack": "AssertionError: Timed out retrying after 6000ms: expected 'https://qauto2.forstudy.space/panel/garage' to include '/panel/expenses'\n    at Context.eval (webpack://aqa-cypress/./cypress/e2e/fuelExpenses.cy.js:33:13)",
+                "diff": null
+              },
+              "uuid": "12b841c5-c6b6-4a9e-948d-6b4fafd69bf3",
+              "parentUUID": "d09cfdea-0b66-426c-9ed2-ece79c86d4fe",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [],
+          "failures": [
+            "12b841c5-c6b6-4a9e-948d-6b4fafd69bf3"
+          ],
+          "pending": [],
+          "skipped": [],
+          "duration": 10032,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.4"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports",
+        "overwrite": false,
+        "html": true,
+        "json": true
+      },
+      "version": "6.3.2"
+    }
+  }
+}
